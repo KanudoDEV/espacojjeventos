@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço J&J Festa e Eventos — Manaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070e12;
+    --bg-1:#0c161c;
+    --bg-2:#0f1e24;
+    --pink:#ff2e9a;
+    --cyan:#31ecd9;
+    --gold:#e8b563;
+    --ink:#f4f7f5;
+    --ink-muted:#93a9a5;
+    --line:rgba(255,255,255,.09);
+    --wave-h:90px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:linear-gradient(90deg,var(--cyan),transparent);
+  }
+
+  h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.08;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(14px);
+    background:linear-gradient(180deg, rgba(7,14,18,.85), rgba(7,14,18,.55));
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1180px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;font-size:1.15rem;letter-spacing:.02em;
+    color:var(--ink);
+  }
+  .logo span{color:var(--pink);text-shadow:0 0 14px rgba(255,46,154,.7);}
+  .nav-mid{
+    display:flex;align-items:center;gap:6px;
+    font-family:'Space Mono',monospace;font-size:.78rem;color:var(--ink-muted);
+  }
+  .stars{color:var(--gold);letter-spacing:1px;}
+  .btn{
+    font-family:'Manrope',sans-serif;
+    font-weight:700;font-size:.88rem;
+    padding:12px 22px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg,var(--pink),#ff5fb8);
+    color:#12040c;
+    box-shadow:0 0 0 rgba(255,46,154,0);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px -8px rgba(255,46,154,.65);
+  }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ink);
+    background:rgba(255,255,255,.03);
+  }
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+  .btn-sm{padding:9px 16px;font-size:.78rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:168px 0 0;
+    background:
+      radial-gradient(60% 50% at 15% 10%, rgba(255,46,154,.16), transparent 60%),
+      radial-gradient(55% 45% at 85% 0%, rgba(49,236,217,.14), transparent 60%),
+      var(--bg-0);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    padding-bottom:64px;
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,5.6vw,4.6rem);
+    font-weight:800;
+    color:var(--ink);
+  }
+  .hero h1 .glow-pink{
+    color:#fff;
+    text-shadow:
+      0 0 6px rgba(255,255,255,.6),
+      0 0 22px rgba(255,46,154,.85),
+      0 0 60px rgba(255,46,154,.5);
+  }
+  .hero h1 .glow-cyan{
+    color:#fff;
+    text-shadow:
+      0 0 6px rgba(255,255,255,.6),
+      0 0 22px rgba(49,236,217,.85),
+      0 0 60px rgba(49,236,217,.45);
+  }
+  .hero p.lead{
+    margin-top:22px;max-width:46ch;
+    font-size:1.08rem;line-height:1.65;color:var(--ink-muted);
+  }
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .trust-row{
+    display:flex;gap:26px;flex-wrap:wrap;
+    margin-top:44px;padding-top:28px;border-top:1px solid var(--line);
+  }
+  .trust-item{display:flex;flex-direction:column;gap:2px;}
+  .trust-item b{font-family:'Unbounded',sans-serif;font-size:1.25rem;}
+  .trust-item span{font-size:.76rem;color:var(--ink-muted);font-family:'Space Mono',monospace;letter-spacing:.02em;}
+
+  /* hero visual: neon pool card */
+  .pool-card{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:26px;
+    border:1px solid var(--line);
+    background:linear-gradient(160deg,#0c1b22,#081014 70%);
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .pool-card svg{position:absolute;inset:0;width:100%;height:100%;}
+  .pool-badge{
+    position:absolute;left:20px;bottom:20px;right:20px;
+    background:rgba(7,14,18,.65);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    font-family:'Space Mono',monospace;font-size:.75rem;color:var(--ink-muted);
+  }
+  .pool-badge b{display:block;color:var(--ink);font-family:'Unbounded',sans-serif;font-size:.95rem;margin-bottom:4px;font-weight:600;}
+
+  /* ---------- WAVE DIVIDER ---------- */
+  .wave{
+    position:relative;height:var(--wave-h);
+    margin-top:-1px;
+  }
+  .wave svg{width:100%;height:100%;display:block;}
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section{position:relative;padding:96px 0;}
+  .bg-1{background:var(--bg-1);}
+  .bg-2{background:var(--bg-2);}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:14px;font-weight:600;}
+  .section-head p{color:var(--ink-muted);margin-top:14px;line-height:1.6;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- SOCIAL PROOF ---------- */
+  .quotes{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .quote-card{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 24px;
+    background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .quote-card:hover{border-color:var(--pink);transform:translateY(-4px);}
+  .quote-card .mark{font-family:'Unbounded',sans-serif;font-size:2rem;color:var(--pink);line-height:1;opacity:.7;}
+  .quote-card p{margin-top:10px;font-size:.98rem;line-height:1.55;color:var(--ink);}
+  .quote-card .who{margin-top:16px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--ink-muted);letter-spacing:.04em;}
+
+  .update-strip{
+    margin-top:20px;display:flex;align-items:center;gap:12px;
+    font-family:'Space Mono',monospace;font-size:.8rem;color:var(--ink-muted);
+    border:1px dashed var(--line);border-radius:999px;padding:12px 20px;width:fit-content;
+  }
+  .update-strip .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;}
+
+  /* ---------- SOBRE ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .feature-list{display:flex;flex-direction:column;gap:0;margin-top:8px;}
+  .feature{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .feature:first-child{padding-top:0;}
+  .feature-ic{
+    width:38px;height:38px;border-radius:10px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(49,236,217,.08);border:1px solid rgba(49,236,217,.25);
+    color:var(--cyan);
+  }
+  .feature h3{font-family:'Manrope',sans-serif;font-weight:700;font-size:1rem;color:var(--ink);}
+  .feature p{margin-top:4px;font-size:.9rem;color:var(--ink-muted);line-height:1.5;}
+
+  .about-visual{
+    position:relative;border-radius:24px;overflow:hidden;
+    aspect-ratio:1/1;border:1px solid var(--line);
+    background:radial-gradient(120% 100% at 50% 100%, rgba(255,46,154,.14), transparent 55%), var(--bg-0);
+  }
+  .about-visual svg{width:100%;height:100%;}
+
+  /* ---------- GALERIA ---------- */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .gal-card{
+    border-radius:18px;border:1px solid var(--line);
+    padding:22px 18px;min-height:190px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .gal-card:hover{transform:translateY(-5px);}
+  .gal-card .g-ic{font-size:1.6rem;}
+  .gal-card b{font-family:'Unbounded',sans-serif;font-size:.95rem;font-weight:600;}
+  .gal-card span{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--ink-muted);}
+  .gal-1{background:linear-gradient(160deg,rgba(255,46,154,.16),rgba(255,46,154,.02));}
+  .gal-2{background:linear-gradient(160deg,rgba(49,236,217,.16),rgba(49,236,217,.02));}
+  .gal-3{background:linear-gradient(160deg,rgba(232,181,99,.16),rgba(232,181,99,.02));}
+  .gal-4{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.01));}
+  .gallery-note{margin-top:22px;font-size:.85rem;color:var(--ink-muted);}
+  .gallery-note a{color:var(--cyan);border-bottom:1px solid rgba(49,236,217,.4);}
+
+  /* ---------- LOCALIZAÇÃO ---------- */
+  .loc-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:stretch;}
+  .loc-card{
+    border:1px solid var(--line);border-radius:22px;padding:34px;
+    background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .loc-row{display:flex;gap:14px;}
+  .loc-row .l-ic{
+    width:36px;height:36px;border-radius:10px;flex:none;
+    background:rgba(255,46,154,.1);border:1px solid rgba(255,46,154,.28);
+    display:flex;align-items:center;justify-content:center;color:var(--pink);
+  }
+  .loc-row b{display:block;font-size:.92rem;}
+  .loc-row span{font-size:.86rem;color:var(--ink-muted);}
+  .map-frame{
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:340px;
+    filter:grayscale(.25) contrast(1.05);
+  }
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;display:block;}
+
+  /* ---------- CTA FINAL ---------- */
+  .final-cta{
+    position:relative;text-align:center;
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(255,46,154,.18), transparent 60%),
+      radial-gradient(50% 60% at 20% 100%, rgba(49,236,217,.14), transparent 60%),
+      var(--bg-0);
+    padding:120px 0 100px;
+  }
+  .final-cta h2{
+    font-size:clamp(2.1rem,4.6vw,3.4rem);
+    max-width:16ch;margin:0 auto;
+  }
+  .final-cta p{margin:20px auto 40px;max-width:48ch;color:var(--ink-muted);}
+  .final-cta .cta-row{justify-content:center;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:44px 0;background:var(--bg-0);
+  }
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
+  .foot-grid .fl{font-size:.82rem;color:var(--ink-muted);line-height:1.6;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.03em;
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink-muted);
+  }
+  .badge .dot2{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .float-wa{
+    position:fixed;right:22px;bottom:22px;z-index:200;
+    width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),#ff5fb8);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(255,46,154,.7);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 10px 30px -6px rgba(255,46,154,.7);}
+    50%{box-shadow:0 10px 40px -4px rgba(255,46,154,1);}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .pool-card{order:-1;aspect-ratio:16/10;}
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .about-visual{order:-1;aspect-ratio:16/9;}
+    .quotes{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .loc-grid{grid-template-columns:1fr;}
+    .nav-mid{display:none;}
+  }
+  @media (max-width:520px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .cta-row{flex-direction:column;align-items:stretch;}
+    .cta-row .btn{justify-content:center;}
+    .trust-row{gap:18px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">J<span>&</span>J <span style="color:var(--ink-muted);font-weight:400;font-size:.7rem;letter-spacing:.15em;">FESTA &amp; EVENTOS</span></div>
+    <div class="nav-mid">
+      <span class="stars">★★★★★</span>&nbsp;5,0 · 40 avaliações
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/5592984686399?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Espa%C3%A7o%20J%26J%20para%20minha%20festa%20%F0%9F%8E%89" target="_blank" rel="noopener">Reservar agora</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Salão de festas · São José Operário, Manaus</span>
+        <h1 style="margin-top:20px;">
+          <span class="glow-pink">Amplo.</span> <span class="glow-cyan">Moderno.</span><br>
+          Sofisticado.
+        </h1>
+        <p class="lead">Ambiente bem decorado, com iluminação neon exclusiva e piscina, feito para eternizar aniversários, formaturas e celebrações inesquecíveis em Manaus.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/5592984686399?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Espa%C3%A7o%20J%26J%20para%20minha%20festa%20%F0%9F%8E%89" target="_blank" rel="noopener">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#localizacao">Ver localização</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><b>5,0 ★</b><span>40 avaliações</span></div>
+          <div class="trust-item"><b>Aberto</b><span>fecha às 00:00</span></div>
+          <div class="trust-item"><b>Piscina</b><span>ambiente ao ar livre</span></div>
+          <div class="trust-item"><b>💜</b><span>empresa de empreendedoras</span></div>
+        </div>
+      </div>
+
+      <div class="pool-card">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0c1b22"/>
+              <stop offset="100%" stop-color="#050a0c"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f2b30"/>
+              <stop offset="100%" stop-color="#081418"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#skyGrad)"/>
+          <circle cx="330" cy="70" r="46" fill="#ffdca8" opacity=".08"/>
+          <circle cx="330" cy="70" r="26" fill="#ffdca8" opacity=".18"/>
+          <!-- neon tubes -->
+          <path d="M40 130 H200" stroke="#ff2e9a" stroke-width="4" stroke-linecap="round" opacity=".9" style="filter:drop-shadow(0 0 8px #ff2e9a)"/>
+          <path d="M40 160 H150" stroke="#31ecd9" stroke-width="4" stroke-linecap="round" opacity=".9" style="filter:drop-shadow(0 0 8px #31ecd9)"/>
+          <path d="M40 190 H240" stroke="#e8b563" stroke-width="3" stroke-linecap="round" opacity=".8" style="filter:drop-shadow(0 0 6px #e8b563)"/>
+          <!-- water block -->
+          <rect x="0" y="300" width="400" height="200" fill="url(#water)"/>
+          <g stroke-linecap="round" opacity=".55">
+            <path d="M0 320 Q50 310 100 320 T200 320 T300 320 T400 320" stroke="#ff2e9a" stroke-width="2" fill="none"/>
+            <path d="M0 345 Q50 335 100 345 T200 345 T300 345 T400 345" stroke="#31ecd9" stroke-width="2" fill="none"/>
+            <path d="M0 370 Q50 360 100 370 T200 370 T300 370 T400 370" stroke="#e8b563" stroke-width="1.6" fill="none"/>
+            <path d="M0 400 Q50 390 100 400 T200 400 T300 400 T400 400" stroke="#ff2e9a" stroke-width="1.6" fill="none" opacity=".5"/>
+            <path d="M0 430 Q50 420 100 430 T200 430 T300 430 T400 430" stroke="#31ecd9" stroke-width="1.6" fill="none" opacity=".5"/>
+          </g>
+        </svg>
+        <div class="pool-badge">
+          <b>Espaço J&J Festa e Eventos</b>
+          R. Sol Nascente, 43 — São José Operário, Manaus/AM
+        </div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff2e9a"/>
+            <stop offset="50%" stop-color="#e8b563"/>
+            <stop offset="100%" stop-color="#31ecd9"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 V90 H0 Z" fill="#0c161c"/>
+        <path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40" fill="none" stroke="url(#waveGrad)" stroke-width="2" opacity=".55"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="bg-1">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">O que dizem</span>
+        <h2>40 avaliações. Uma só nota: 5,0.</h2>
+        <p>Palavras de quem já viveu uma festa no J&amp;J.</p>
+      </div>
+      <div class="quotes">
+        <div class="quote-card reveal">
+          <div class="mark">“</div>
+          <p>Meu aniversário de 18 anos vai ser aqui, o mais recomendado da zona leste!</p>
+          <div class="who">GOOGLE · CLIENTE</div>
+        </div>
+        <div class="quote-card reveal">
+          <div class="mark">“</div>
+          <p>Lugar ótimo para eternizar momentos e criar memórias.</p>
+          <div class="who">GOOGLE · CLIENTE</div>
+        </div>
+        <div class="quote-card reveal">
+          <div class="mark">“</div>
+          <p>Gostei muito desse espaço de festas, os donos são muito acolhedores.</p>
+          <div class="who">GOOGLE · CLIENTE</div>
+        </div>
+      </div>
+      <div class="update-strip reveal">
+        <span class="dot"></span> Atualização de visitante, há 4 dias: “Tudo lindo e maravilhoso 🩵🩵🩵”
+      </div>
+    </div>
+    <div class="wave">
+      <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <path d="M0 40 Q150 80 300 40 T600 40 T900 40 T1200 40 V90 H0 Z" fill="#0f1e24"/>
+        <path d="M0 40 Q150 80 300 40 T600 40 T900 40 T1200 40" fill="none" stroke="url(#waveGrad)" stroke-width="2" opacity=".4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="bg-2">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Sobre o espaço</span>
+        <h2 style="margin-top:14px;">Um cenário pronto pra sua festa brilhar</h2>
+        <p style="color:var(--ink-muted);margin-top:14px;line-height:1.6;">Espaço amplo, moderno e sofisticado, decorado com cuidado em cada detalhe — da iluminação neon à piscina — pra você só se preocupar em curtir.</p>
+
+        <div class="feature-list">
+          <div class="feature">
+            <div class="feature-ic">✦</div>
+            <div>
+              <h3>Iluminação neon personalizada</h3>
+              <p>Ambientação exclusiva com lâmpadas neon, criando aquele clima diferenciado nas fotos e na festa.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-ic">≈</div>
+            <div>
+              <h3>Piscina</h3>
+              <p>Área com piscina para festas com aquele toque refrescante de Manaus.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-ic">◈</div>
+            <div>
+              <h3>Espaço amplo e versátil</h3>
+              <p>Conforto para aniversários de 15 e 18 anos, formaturas, chás e comemorações corporativas.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-ic">♥</div>
+            <div>
+              <h3>Atendimento acolhedor</h3>
+              <p>Negócio liderado por empreendedoras, com um time que trata cada evento como único.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="400" fill="#081014"/>
+          <g opacity=".9">
+            <path d="M60 90 h150" stroke="#ff2e9a" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ff2e9a)"/>
+            <path d="M60 120 h230" stroke="#31ecd9" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #31ecd9)"/>
+            <path d="M60 150 h110" stroke="#e8b563" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #e8b563)"/>
+          </g>
+          <circle cx="200" cy="260" r="90" fill="none" stroke="#31ecd9" stroke-width="1.4" opacity=".35"/>
+          <circle cx="200" cy="260" r="60" fill="none" stroke="#ff2e9a" stroke-width="1.4" opacity=".35"/>
+          <circle cx="200" cy="260" r="30" fill="none" stroke="#e8b563" stroke-width="1.4" opacity=".4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="bg-1">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galeria</span>
+        <h2>Ambiente, piscina &amp; gastronomia</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-card gal-1 reveal"><div class="g-ic">💡</div><div><b>Ambiente</b><br><span>Decoração &amp; neon</span></div></div>
+        <div class="gal-card gal-2 reveal"><div class="g-ic">🌴</div><div><b>Piscina</b><br><span>Área externa</span></div></div>
+        <div class="gal-card gal-3 reveal"><div class="g-ic">🍽️</div><div><b>Gastronomia</b><br><span>Estrutura pra buffet</span></div></div>
+        <div class="gal-card gal-4 reveal"><div class="g-ic">🎥</div><div><b>Do proprietário</b><br><span>Vídeos &amp; 360°</span></div></div>
+      </div>
+      <p class="gallery-note reveal">Veja o álbum completo de fotos e vídeos no perfil do Google: <a href="https://www.google.com/maps/place/Espa%C3%A7o+J%26J+Festa+e+Eventos/@-3.0693221,-59.9348816,15.75z/data=!4m14!1m7!3m6!1s0x926c052ff8cb8845:0xd48925a62a8b9f9e!2sNat%C3%A3o+Eventos!8m2!3d-3.1109582!4d-59.9907332!16s%2Fg%2F119wf3fwc!3m5!1s0x926c1d00515196e1:0x9f262704644a5bbe!8m2!3d-3.062896!4d-59.929469!16s%2Fg%2F11yb3z26ms?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">abrir no Google Maps →</a></p>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="bg-2" id="localizacao">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Localização</span>
+        <h2>Fácil de chegar, em São José Operário</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <div class="loc-row">
+            <div class="l-ic">📍</div>
+            <div><b>Endereço</b><span>R. Sol Nascente, 43 — São José Operário, Manaus - AM, 69086-645</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="l-ic">🕓</div>
+            <div><b>Funcionamento</b><span>Aberto agora · fecha às 00:00</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="l-ic">📱</div>
+            <div><b>WhatsApp</b><span>(92) 98468-6399</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="l-ic">💜</div>
+            <div><b>Reconhecimento</b><span>Se identifica como uma empresa de empreendedoras</span></div>
+          </div>
+          <div class="cta-row" style="margin-top:8px;">
+            <a class="btn btn-primary btn-sm" href="https://wa.me/5592984686399?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Espa%C3%A7o%20J%26J%20para%20minha%20festa%20%F0%9F%8E%89" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/place/Espa%C3%A7o+J%26J+Festa+e+Eventos/@-3.0693221,-59.9348816,15.75z/data=!4m14!1m7!3m6!1s0x926c052ff8cb8845:0xd48925a62a8b9f9e!2sNat%C3%A3o+Eventos!8m2!3d-3.1109582!4d-59.9907332!16s%2Fg%2F119wf3fwc!3m5!1s0x926c1d00515196e1:0x9f262704644a5bbe!8m2!3d-3.062896!4d-59.929469!16s%2Fg%2F11yb3z26ms?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ver rotas</a>
+          </div>
+        </div>
+        <div class="map-frame reveal">
+          <iframe src="https://www.google.com/maps?q=R.+Sol+Nascente,+43+-+S%C3%A3o+Jos%C3%A9+Oper%C3%A1rio,+Manaus+-+AM,+69086-645&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <div class="wrap">
+      <span class="eyebrow" style="justify-content:center;">Reserve sua data</span>
+      <h2 style="margin-top:16px;">Vamos criar sua próxima <span class="glow-pink">memória inesquecível?</span></h2>
+      <p>Datas limitadas para os próximos meses. Fale agora no WhatsApp e garanta o Espaço J&amp;J para sua festa.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5592984686399?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Espa%C3%A7o%20J%26J%20para%20minha%20festa%20%F0%9F%8E%89" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+5592984686399">Ligar agora</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="fl">
+      <b style="color:var(--ink);font-family:'Unbounded',sans-serif;font-size:.95rem;">Espaço J&amp;J Festa e Eventos</b><br>
+      R. Sol Nascente, 43 — São José Operário, Manaus - AM, 69086-645
+    </div>
+    <span class="badge"><span class="dot2"></span>5,0 ★ · 40 avaliações no Google</span>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5592984686399?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Espa%C3%A7o%20J%26J%20para%20minha%20festa%20%F0%9F%8E%89" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#12040c"/>
+    <path d="M8.5 8.4c.2-.45.4-.46.6-.47.16 0 .34 0 .49 0 .16 0 .37-.06.58.44.2.5.7 1.7.76 1.83.06.13.1.28.02.45-.08.17-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.66 1.08 1.42 1.75.98.86 1.8 1.13 2.06 1.26.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.23.09 1.47.69 1.72.82.25.13.42.19.48.3.06.11.06.63-.15 1.24-.21.61-1.22 1.17-1.68 1.24-.43.07-.97.1-1.57-.1-.36-.12-.83-.28-1.43-.55-2.52-1.09-4.16-3.63-4.29-3.8-.13-.17-1.03-1.37-1.03-2.62 0-1.25.66-1.86.9-2.11z" fill="#fff"/>
+  </svg>
+</a>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
